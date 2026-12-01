@@ -3,7 +3,7 @@
 {{- $dbComponent := "db" -}}
 {{- $np := .Values.networkPolicy -}}
 ---
-# App component policy (also governs sync/mirror cronjobs: same component=app)
+# App component policy (RMT web server pods, component=app)
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

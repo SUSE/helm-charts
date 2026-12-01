@@ -19,7 +19,7 @@ spec:
         metadata:
           labels:
             {{- include "rmt.selectorLabels" . | nindent 12 }}
-            component: {{ $component }}
+            component: {{ include "rmt.jobComponent" . }}
             task: {{ $task }}
         spec:
           {{- with .Values.app.cronjob.priorityClassName }}
@@ -96,7 +96,7 @@ spec:
         metadata:
           labels:
             {{- include "rmt.selectorLabels" . | nindent 12 }}
-            component: {{ $component }}
+            component: {{ include "rmt.jobComponent" . }}
             task: {{ $task }}
         spec:
           {{- with .Values.app.cronjob.priorityClassName }}

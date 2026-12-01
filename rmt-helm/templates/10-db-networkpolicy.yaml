@@ -26,7 +26,10 @@ spec:
         - podSelector:
             matchLabels:
               {{- include "rmt.selectorLabels" . | nindent 14 }}
-              component: {{ $appComponent }}
+            matchExpressions:
+              - key: component
+                operator: In
+                values: ["{{ $appComponent }}", "{{ include "rmt.jobComponent" . }}"]
       ports:
         - {port: 3306, protocol: TCP}
   # No egress: MariaDB initiates no outbound connections. Egress in policyTypes

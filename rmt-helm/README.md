@@ -226,12 +226,14 @@ When enabled, the chart creates one independent NetworkPolicy per component:
 
 | Policy | Governs | Default ingress | Default egress |
 |---|---|---|---|
-| `rmt-db-nw-policy` | MariaDB pod | port 3306 from `app` only | deny-all |
-| `rmt-app-nw-policy` | RMT server + sync/mirror cronjobs | port 4224 (open) | DNS, DB (3306→db pod), SCC/mirror (443/80) |
-| `rmt-front-nw-policy` | nginx pod (only when `front.enabled: true`) | port 80 (open) | DNS, app (4224→app pod), DB (3306→db pod) |
+| `rmt-db-nw-policy` | MariaDB pod | port 3306 from `app` and `app-job` pods | deny-all |
+| `rmt-app-nw-policy` | RMT server pods | port 4224 (open) | DNS, DB (3306→db pod), SCC/mirror (443/80) |
+| `rmt-app-job-nw-policy` | cronjob pods | none (egress-only) | DNS, DB (3306→db pod), SCC/mirror (443/80) |
+| `rmt-front-nw-policy` | nginx pod | port 80 (open) | DNS, app (4224→app pod), DB (3306→db pod) |
 
-Each component has its own `defaultRules` toggle. Set `defaultRules: false` on any component
-to supply custom `ingress`/`egress` rules for that component while keeping defaults for the others.
+Each component (`db`, `app`, `app-job`, `front`) has its own `defaultRules` toggle. Set
+`defaultRules: false` on any component to supply custom `ingress`/`egress` rules for that
+component while keeping defaults for the others.
 Refer to `values.yaml` for the full list of available options.
 
 ## Pod priority (`priorityClassName`)

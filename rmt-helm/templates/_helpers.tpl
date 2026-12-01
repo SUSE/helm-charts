@@ -104,3 +104,9 @@ Returns .Values.app.storage.existingClaim if set, otherwise the chart-managed de
 {{- .Values.app.storage.existingClaim | default (printf "%s-app" (include "rmt.fullname" .)) -}}
 {{- end }}
 
+{{/*
+Component label value for the cronjob pods.
+*/}}
+{{- define "rmt.jobComponent" -}}
+{{- printf "%s-job" "app" -}}
+{{- end }}

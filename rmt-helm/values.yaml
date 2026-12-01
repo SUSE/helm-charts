@@ -188,9 +188,18 @@ networkPolicy:
     ingress: []
     egress: []
 
-  # -- App (RMT server + sync/mirror cronjobs) policy. Default: serve 4224;
+  # -- App (RMT web server) policy. Default: serve 4224;
   #    egress to DNS, DB (3306), and SCC/mirror (443/80).
   app:
+    defaultRules: true
+    policyTypes: []
+    ingress: []
+    egress: []
+
+  # -- Cronjob pods policy. These batch jobs
+  #    need egress only (no ingress). Default: egress to DNS, DB (3306), and
+  #    SCC/mirror (443/80).
+  job:
     defaultRules: true
     policyTypes: []
     ingress: []
