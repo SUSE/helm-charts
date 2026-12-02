@@ -206,7 +206,7 @@ networkPolicy:
     egress: []
 
   # -- Front (nginx) policy. Only rendered when front.enabled is true.
-  #    Default: serve 80; egress to DNS, app (4224), and DB (3306).
+  #    Default: serve 80; egress to DNS and app (4224).
   front:
     defaultRules: true
     policyTypes: []

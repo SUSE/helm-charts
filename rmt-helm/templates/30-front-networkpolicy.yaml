@@ -46,14 +46,6 @@ spec:
             matchLabels:
               {{- include "rmt.selectorLabels" . | nindent 14 }}
               component: {{ $appComponent }}
-    # DB egress: front -> MariaDB on 3306
-    - ports:
-        - {port: 3306, protocol: TCP}
-      to:
-        - podSelector:
-            matchLabels:
-              {{- include "rmt.selectorLabels" . | nindent 14 }}
-              component: {{ $dbComponent }}
 {{- else }}
   # ---- custom rules ----
   policyTypes:
