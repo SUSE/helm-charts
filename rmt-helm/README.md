@@ -217,6 +217,25 @@ chart.
 > Alternatively, first upgrade to this chart version without changing
 > `existingClaim` (which adds the annotation), then switch in a second upgrade.
 
+## Network Policy
+
+By default (`networkPolicy.enabled: false`) the chart does not create any NetworkPolicy resources.
+Set `networkPolicy.enabled: true` to enforce network traffic rules on the RMT pods.
+
+When enabled, the chart creates one independent NetworkPolicy per component:
+
+| Policy | Governs | Default ingress | Default egress |
+|---|---|---|---|
+| `rmt-db-nw-policy` | MariaDB pod | port 3306 from `app` and `app-job` pods | deny-all |
+| `rmt-app-nw-policy` | RMT server pods | port 4224 (open) | DNS, DB (3306→db pod), SCC/mirror (443/80) |
+| `rmt-app-job-nw-policy` | cronjob pods | none (egress-only) | DNS, DB (3306→db pod), SCC/mirror (443/80) |
+| `rmt-front-nw-policy` | nginx pod | port 80 (open) | DNS, app (4224→app pod) |
+
+Each component (`db`, `app`, `app-job`, `front`) has its own `defaultRules` toggle. Set
+`defaultRules: false` on any component to supply custom `ingress`/`egress` rules for that
+component while keeping defaults for the others.
+Refer to `values.yaml` for the full list of available options.
+
 ## Pod priority (`priorityClassName`)
 
 Each workload can be assigned a Kubernetes
