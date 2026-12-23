@@ -29,6 +29,31 @@ db:
     password:
     # -- db root password (self generated if not provided)
     rootPassword:
+  # -- Stop the existing database pod before starting its replacement.
+  strategy:
+    type: Recreate
+    rollingUpdate: null
+  # -- Enable database health checks. Probe commands and timings can be overridden.
+  healthCheck:
+    enabled: true
+    startupProbe:
+      exec:
+        command: ["healthcheck.sh", "--connect", "--innodb_initialized"]
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 30
+    livenessProbe:
+      exec:
+        command: ["healthcheck.sh", "--connect"]
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+    readinessProbe:
+      exec:
+        command: ["healthcheck.sh", "--connect", "--innodb_initialized"]
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
   replicaCount: 1
   autoscaling:
     enabled: false
