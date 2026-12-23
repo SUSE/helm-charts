@@ -109,6 +109,13 @@ questions:
 
 # Database Config
 
+- variable: db.healthCheck.enabled
+  default: true
+  description: "Enable database startup, liveness, and readiness probes for health check."
+  label: "DB Health Checks"
+  required: false
+  type: boolean
+  group: "Database"
 - variable: app.mysql.host
   default: 
   description: "Custom mysql host to connect to (default target is db container)"

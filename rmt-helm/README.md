@@ -250,6 +250,34 @@ any PriorityClass resources.
 - `front.priorityClassName` PriorityClass for the NGINX front pod.
 - `app.cronjob.priorityClassName` PriorityClass for the sync and mirror CronJob pods.
 
+## DB deployment strategy and health checks
+
+Kubernetes defaults a Deployment’s `spec.strategy.type` to `RollingUpdate`. This chart now explicitly uses `Recreate` for the database Deployment.
+It stops the existing pod before starting its replacement, preventing concurrent MariaDB processes from accessing the same database files during rollout.
+
+Health checks are enabled by default through `db.healthCheck.enabled`.
+
+Customize commands and timings through `db.healthCheck.startupProbe`,
+`db.healthCheck.livenessProbe`, and `db.healthCheck.readinessProbe`.
+
+### Upgrading an existing release to chart version 1.1.5
+
+For an existing release that database Deployment using `spec.strategy.type: RollingUpdate`, patch the Deployment
+before running `helm upgrade`. This changes the strategy to `Recreate` and
+removes `rollingUpdate` options, which Kubernetes does not permit with `Recreate`.
+
+For database deployment `rmt-db` in namespace `rmt`:
+
+```sh
+kubectl -n rmt \
+  patch deployment rmt-db --type=merge --field-manager=helm \
+  -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}'
+```
+
+Adjust the namespace and Deployment name as needed.
+
+After the patch succeeds, run your usual `helm upgrade` command. Ensure db.strategy.type remains set to Recreate.
+
 ## Deploying
 
 `helm install rmt ./helm -f myvalues.yaml`

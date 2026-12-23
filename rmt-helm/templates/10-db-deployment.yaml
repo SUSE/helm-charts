@@ -1,4 +1,3 @@
----
 {{- $component := "db" -}}
 {{- $image := .Values.db.image -}}
 {{- $autoscaling := .Values.db.autoscaling -}}
@@ -11,6 +10,8 @@ metadata:
     {{- include "rmt.labels" . | nindent 4 }}
     component: {{ $component }}
 spec:
+  strategy:
+    {{- toYaml .Values.db.strategy | nindent 4 }}
   {{- if not $autoscaling.enabled }}
   replicas: {{ $replicaCount }}
   {{- end }}
@@ -48,6 +49,20 @@ spec:
           - name: {{ $component }}
             containerPort: 3306
             protocol: TCP
+        {{- if .Values.db.healthCheck.enabled }}
+        {{- with .Values.db.healthCheck.startupProbe }}
+        startupProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with .Values.db.healthCheck.livenessProbe }}
+        livenessProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with .Values.db.healthCheck.readinessProbe }}
+        readinessProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- end }}
         env:
         - name: MYSQL_DATABASE
           value: {{ .Values.db.mysql.database }}
