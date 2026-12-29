@@ -30,6 +30,10 @@ spec:
           - name: "{{ .Chart.Name }}-{{ $component }}-{{ $task }}"
             image: "{{ $image.repository }}:{{ $image.tag | default .Chart.AppVersion }}"
             imagePullPolicy: {{ $image.pullPolicy | default "IfNotPresent" }}
+            {{- if .Values.app.cronjob.sync.resources.enabled }}
+            resources:
+              {{- omit .Values.app.cronjob.sync.resources "enabled" | toYaml | nindent 14 }}
+            {{- end }}
             args:
             - /usr/share/rmt/bin/rmt-cli
             - {{ $task }}
@@ -107,6 +111,10 @@ spec:
           - name: "{{ .Chart.Name }}-{{ $component }}-{{ $task }}"
             image: "{{ $image.repository }}:{{ $image.tag | default .Chart.AppVersion }}"
             imagePullPolicy: {{ $image.pullPolicy | default "IfNotPresent" }}
+            {{- if .Values.app.cronjob.mirror.resources.enabled }}
+            resources:
+              {{- omit .Values.app.cronjob.mirror.resources "enabled" | toYaml | nindent 14 }}
+            {{- end }}
             args:
             - /usr/share/rmt/bin/rmt-cli
             - {{ $task }}

@@ -250,6 +250,18 @@ any PriorityClass resources.
 - `front.priorityClassName` PriorityClass for the NGINX front pod.
 - `app.cronjob.priorityClassName` PriorityClass for the sync and mirror CronJob pods.
 
+## Resource allocation
+
+Resource requests and limits are enabled by default for the MariaDB, sync,
+and mirror workloads. Set the corresponding `resources.enabled` value to
+`false` to disable resource allocation for that workload. Refer to
+`values.yaml` for the CPU and memory defaults, which can be overridden in
+your custom values file.
+
+- `db.resources.enabled` Enable or disable resource allocation for the MariaDB.
+- `app.cronjob.sync.resources.enabled` Enable or disable resource allocation for the sync cronjob.
+- `app.cronjob.mirror.resources.enabled` Enable or disable resource allocation for the mirror cronjob.
+
 ## Deploying
 
 `helm install rmt ./helm -f myvalues.yaml`

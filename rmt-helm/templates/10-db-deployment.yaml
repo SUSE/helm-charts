@@ -44,6 +44,10 @@ spec:
           {{- toYaml .Values.securityContext | nindent 12 }}
         image: "{{ $image.repository }}:{{ $image.tag | default .Chart.AppVersion }}"
         imagePullPolicy: {{ $image.pullPolicy | default "IfNotPresent" }}
+        {{- if .Values.db.resources.enabled }}
+        resources:
+          {{- omit .Values.db.resources "enabled" | toYaml | nindent 10 }}
+        {{- end }}
         ports:
           - name: {{ $component }}
             containerPort: 3306
