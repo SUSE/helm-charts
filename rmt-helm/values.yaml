@@ -7,6 +7,15 @@
 db:
   # The referenced PriorityClass must already exist in the cluster.
   priorityClassName: ""
+  resources:
+    # -- Enable or disable CPU and memory resources for db
+    enabled: true
+    limits:
+      cpu: "2"
+      memory: 2Gi
+    requests:
+      cpu: "1"
+      memory: 1Gi
   image:
     # -- db image
     repository: registry.suse.com/suse/mariadb
@@ -85,9 +94,27 @@ app:
     sync:
       # -- schedule for running rmt-cli sync command (syncing data from SCC)
       schedule: "1 1 * * *"
+      resources:
+        # -- Enable or disable CPU and memory resources for sync CronJob
+        enabled: true
+        limits:
+          cpu: 500m
+          memory: 1Gi
+        requests:
+          cpu: 500m
+          memory: 512Mi
     mirror:
       # -- schedule for running rmt-cli mirror command (actual package mirroring)
       schedule: "30 2 * * *"
+      resources:
+        # -- Enable or disable CPU and memory resources for mirror cronjob
+        enabled: true
+        limits:
+          cpu: "2"
+          memory: 1Gi
+        requests:
+          cpu: "2"
+          memory: 512Mi
 
 front:
   # -- Enable or disable the front nginx container
